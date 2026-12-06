@@ -36,3 +36,25 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+# WedPlan
+
+Early-stage wedding-planning app: a Next.js 16 App Router scaffold with React 19, TypeScript, and Tailwind CSS v4. Most UI files (`src/app/page.tsx`, `src/components/Navbar.tsx`) are still empty placeholders; build the app from these rather than looking for existing features.
+
+## Commands
+
+Use npm (`package-lock.json` is committed).
+
+- `npm run dev` — dev server at http://localhost:3000 (Turbopack).
+- `npm run build` — production build.
+- `npm run lint` — ESLint flat config (`eslint.config.mjs`).
+- `npx tsc --noEmit` — typecheck. There is no `typecheck` or test script and no test suite.
+
+## Project conventions and gotchas
+
+- App Router pages/layouts live in `src/app`; reusable components in `src/components`. Use the `@/*` import alias, which maps to `src/*`.
+- `LayoutProps`, `PageProps`, and `RouteContext` are generated global types—do not import them. Regenerate route types with `npx next typegen` after route changes.
+- Tailwind v4 is wired through a custom Turbopack loader in `next.config.ts` (`turbopack.rules` for `*.css`), not PostCSS—there is no `postcss.config`. Keep `@import "tailwindcss"` and the `@theme inline` block in `src/app/globals.css`; adjust the loader in `next.config.ts` if Tailwind setup changes.
+- React Compiler is enabled (`reactCompiler: true`). Do not add manual `useMemo`/`useCallback` for performance, and keep components/hooks compliant with the Rules of React.
+- Environment files are gitignored (`.env*`); none are committed, so local secrets must be created per-machine.
+- This Next.js version diverges from older releases: consult `node_modules/next/dist/docs/` before using framework APIs. The auto-generated blocks above are maintained by `next dev`; keep them and commit `AGENTS.md` with your changes.

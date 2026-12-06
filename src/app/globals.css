@@ -1,26 +1,180 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
+  color-scheme: light;
+
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #3f3a37;
+
+  --card: #ffffff;
+  --card-foreground: #3f3a37;
+  --popover: #ffffff;
+  --popover-foreground: #3f3a37;
+
+  --primary: #6b2d3c;
+  --primary-foreground: #ffffff;
+  --secondary: #fdf0f2;
+  --secondary-foreground: #6b2d3c;
+  --accent: #fdf0f2;
+  --accent-foreground: #6b2d3c;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+
+  --muted: #f6f1ee;
+  --muted-foreground: #6f6a66;
+  --subtle: #6f6a66;
+  --faint: #a8a09c;
+  --placeholder: #c8b9b4;
+  --field: #ffffff;
+  --nav: #4b4744;
+
+  --border: #efe7e1;
+  --input: #ebe1dd;
+  --ring: #cf98a2;
+
+  --cream: #faf8f3;
+  --sand: #fdfbf7;
+  --line: #efe7e1;
+  --line-strong: #ebe1dd;
+  --ink: #3f3a37;
+
+  --plum: #6b2d3c;
+  --plum-deep: #5a2331;
+  --blush: #cf98a2;
+  --blush-strong: #b97b87;
+  --blush-light: #fdf0f2;
+  --on-blush: #ffffff;
+  --rose: #a85a6b;
+
+  --hero-from: #fdf0f2;
+  --hero-via: #fdf8f3;
+  --hero-to: #fefdf6;
+
+  --radius: 0.625rem;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #120e10;
+  --foreground: #f3e9e6;
+
+  --card: #1c1619;
+  --card-foreground: #f3e9e6;
+  --popover: #1c1619;
+  --popover-foreground: #f3e9e6;
+
+  --primary: #e7b3bd;
+  --primary-foreground: #261418;
+  --secondary: #2b1e22;
+  --secondary-foreground: #e7b3bd;
+  --accent: #2b1e22;
+  --accent-foreground: #e7b3bd;
+  --destructive: #f2b8b5;
+  --destructive-foreground: #3a0a08;
+
+  --muted: #241c20;
+  --muted-foreground: #b7a9a5;
+  --subtle: #b7a9a5;
+  --faint: #8f817d;
+  --placeholder: #7e6e6a;
+  --field: #241c20;
+  --nav: #ded2cf;
+
+  --border: #362a2f;
+  --input: #44363b;
+  --ring: #d79aa5;
+
+  --cream: #171114;
+  --sand: #100c0e;
+  --line: #362a2f;
+  --line-strong: #44363b;
+  --ink: #f3e9e6;
+
+  --plum: #e7b3bd;
+  --plum-deep: #f2c8cf;
+  --blush: #d79aa5;
+  --blush-strong: #e5aeb7;
+  --blush-light: #2b1e22;
+  --on-blush: #261418;
+  --rose: #e0a0ac;
+
+  --hero-from: #2a181e;
+  --hero-via: #1c1417;
+  --hero-to: #120e10;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-placeholder: var(--placeholder);
+  --color-field: var(--field);
+  --color-nav: var(--nav);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+
+  --color-plum: var(--plum);
+  --color-plum-deep: var(--plum-deep);
+  --color-blush: var(--blush);
+  --color-blush-strong: var(--blush-strong);
+  --color-blush-light: var(--blush-light);
+  --color-on-blush: var(--on-blush);
+  --color-rose: var(--rose);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-playfair);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.hero-gradient {
+  background: linear-gradient(
+    to bottom,
+    var(--hero-from) 0%,
+    var(--hero-via) 55%,
+    var(--hero-to) 100%
+  );
 }
