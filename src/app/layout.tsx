@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,7 +20,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "WeddingPlanner — Start Your Wedding Journey",
+  title: "WedPlan — Wedding Planning Platform",
   description:
     "Create your free account and access all wedding planning tools.",
 };
@@ -38,7 +39,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="flex min-h-full flex-col bg-sand">{children}</body>
+      <body className="flex min-h-full flex-col bg-sand">
+        <Navbar/>
+        {children}
+        </body>
     </html>
   );
 }

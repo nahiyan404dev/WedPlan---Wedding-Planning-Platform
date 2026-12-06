@@ -39,7 +39,7 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 
 # WedPlan
 
-Early-stage wedding-planning app: a Next.js 16 App Router scaffold with React 19, TypeScript, and Tailwind CSS v4. Most UI files (`src/app/page.tsx`, `src/components/Navbar.tsx`) are still empty placeholders; build the app from these rather than looking for existing features.
+Wedding-planning app on a Next.js 16 App Router scaffold (React 19, TypeScript, Tailwind CSS v4, shadcn `base-nova` + `@base-ui/react`). The marketing banner (`Navbar` + `Hero` arch gallery) is implemented in `src/app/page.tsx`, and the sign-in page lives at `src/app/(auth)/login/page.tsx`. There is no backend, auth wiring, or API route yet.
 
 ## Commands
 
@@ -53,7 +53,12 @@ Use npm (`package-lock.json` is committed).
 ## Project conventions and gotchas
 
 - App Router pages/layouts live in `src/app`; reusable components in `src/components`. Use the `@/*` import alias, which maps to `src/*`.
+- `(auth)` is a route group: it groups auth screens (e.g. `/login`) without adding a URL segment and has no shared layout—each page renders its own chrome. `Navbar` is rendered per page in `src/app/page.tsx`, not in the root layout.
 - `LayoutProps`, `PageProps`, and `RouteContext` are generated global types—do not import them. Regenerate route types with `npx next typegen` after route changes.
+- Theme colors are CSS variables in `src/app/globals.css`, exposed as Tailwind colors via `@theme inline` (`bg-blush`, `text-ink`, `border-line`, `bg-cream`, ...). Dark mode is a `.dark` class on `<html>` persisted under the localStorage key `wedplan-theme` by the inline script in `src/app/layout.tsx` and toggled by `ThemeToggle`. Prefer tokens over raw hex; only the blush page frame/card (`#f2d9da` / `#fffdfb`) are hard-coded to mirror `Hero.tsx`.
+- Reuse the line-art florals exported from `src/components/HeroDecor.tsx` (`Bloom`, `Daisy`, `Rings`, `Bouquet`, `Envelope`, `Cake`, `Doves`) for decorative sections.
+- shadcn `base-nova` components in `src/components/ui` are built on `@base-ui/react`. `cn` is re-exported from the `cn` package in `src/lib/utils.ts`—import it from there rather than adding clsx/tailwind-merge.
+- On `next/image`, Next.js 16 deprecated `priority`; use `preload` or `loading="eager"` plus `fetchPriority="high"` for above-the-fold images.
 - Tailwind v4 is wired through a custom Turbopack loader in `next.config.ts` (`turbopack.rules` for `*.css`), not PostCSS—there is no `postcss.config`. Keep `@import "tailwindcss"` and the `@theme inline` block in `src/app/globals.css`; adjust the loader in `next.config.ts` if Tailwind setup changes.
 - React Compiler is enabled (`reactCompiler: true`). Do not add manual `useMemo`/`useCallback` for performance, and keep components/hooks compliant with the Rules of React.
 - Environment files are gitignored (`.env*`); none are committed, so local secrets must be created per-machine.

@@ -8,19 +8,31 @@ const svgProps = {
 } as const;
 
 function Flower({ cx, cy, r }: { cx: number; cy: number; r: number }) {
+  const petal = [
+    `M ${cx} ${cy - r * 0.18}`,
+    `C ${cx - r * 0.62} ${cy - r * 0.42}, ${cx - r * 0.5} ${cy - r * 1.02}, ${cx} ${cy - r * 0.96}`,
+    `C ${cx + r * 0.5} ${cy - r * 1.02}, ${cx + r * 0.62} ${cy - r * 0.42}, ${cx} ${cy - r * 0.18}`,
+    "Z",
+  ].join(" ");
+
   return (
     <g>
       {[0, 72, 144, 216, 288].map((angle) => (
-        <ellipse
+        <path
           key={angle}
-          cx={cx}
-          cy={cy - r * 0.78}
-          rx={r * 0.42}
-          ry={r * 0.62}
+          d={petal}
           transform={`rotate(${angle} ${cx} ${cy})`}
         />
       ))}
-      <circle cx={cx} cy={cy} r={r * 0.16} />
+      <circle cx={cx} cy={cy} r={r * 0.13} />
+      {[36, 108, 180, 252, 324].map((angle) => (
+        <circle
+          key={angle}
+          cx={cx + Math.sin((angle * Math.PI) / 180) * r * 0.34}
+          cy={cy - Math.cos((angle * Math.PI) / 180) * r * 0.34}
+          r={r * 0.045}
+        />
+      ))}
     </g>
   );
 }
