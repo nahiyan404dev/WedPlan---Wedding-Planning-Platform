@@ -103,7 +103,7 @@ export default function Navbar() {
 
       {/* Navigation Dropdown */}
       <div
-        className={`absolute left-0 top-full w-full overflow-hidden border-b border-[#f1e7e5] bg-white shadow-lg transition-all duration-500 ease-in-out dark:border-[#30283b] dark:bg-[#1b1730] dark:shadow-black/30 ${
+        className={`absolute left-0 top-full w-full overflow-hidden shadow-lg border-b border-white bg-[#180c0c] transition-all duration-500 ease-in-out dark:border-[#180c0c] dark:bg-[#1a1212] dark:shadow-black/30 ${
           isOpen
             ? "max-h-96 translate-y-0 opacity-100"
             : "pointer-events-none max-h-0 -translate-y-2 opacity-0"
@@ -119,7 +119,8 @@ export default function Navbar() {
               style={{
                 transitionDelay: isOpen ? `${index * 60}ms` : "0ms",
               }}
-              className={`border-b border-[#f5eded] py-4 font-serif text-base text-[#725454] transition-all duration-300 hover:translate-x-2 hover:pl-2 hover:text-[#bd8c8c] sm:text-lg dark:border-[#30283b] dark:text-[#e8d8e8] dark:hover:text-[#e6b8b8] ${
+              className={`border-b border-[#f5eded] py-4 font-serif text-base text-[#986767] transition-all duration-300 hover:translate-x-2 hover:pl-2 hover:text-[#bd8c8c] sm:text-lg dark:border-[#30283b] dark:text-[#986767] dark:hover:text-[#e6b8b8] ${
+               
                 isOpen
                   ? "translate-x-0 opacity-100"
                   : "-translate-x-3 opacity-0"
