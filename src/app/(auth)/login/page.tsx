@@ -6,6 +6,10 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Eye, EyeOff, Lock, Mail } from "lucide-react";
 
 import { useState } from "react";
+import { toast } from "@/components/ui/toast";
+import { authClient } from "@/lib/auth-client";
+import { redirect } from "next/navigation";
+import { title } from "process";
 
 // export const metadata: Metadata = {
 //   title: "Sign In — WedPlan",
@@ -51,6 +55,41 @@ function GoogleIcon() {
 }
 
 export default function LoginPage() {
+    const handleEmailLogin =async(e:React.SubmitEvent<HTMLElement>)=>{
+    e.preventDefault();
+    const formData= new FormData(e.target);
+    const user= Object.fromEntries(formData.entries()) as {email:string, password:string};
+    
+    const {data, error}= await authClient.signIn.email({
+        ...user,
+    });
+    if(data){
+       toast.add({title:"Login Successfully!",
+      description: "You've successfully logged into BookNook.",
+       
+    });
+      redirect('/')
+    }
+    if(error){
+      toast.add({title:"Login Failed!",
+    
+      description: error.message,
+      
+    });
+    }
+  }
+   const handleGoogleSignIn= async() =>{
+        const resData = await authClient.signIn.social({
+      provider: "google",
+      });
+      if(resData){
+       toast.add({title:"Login Successfully!",
+      description: "You've successfully logged into BookNook.", 
+      });
+      console.log('sign in with google', resData)
+    }
+   }
+  
       const [showPassword, setShowPassword] = useState(false);
   return (
     <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-[#f2d9da] px-3 py-6 sm:px-6 sm:py-10 dark:bg-[#1a1114]">
@@ -87,6 +126,7 @@ export default function LoginPage() {
 
           <form
             method="post"
+            onSubmit={handleEmailLogin}
             className="mx-auto mt-8 max-w-sm space-y-6 sm:mt-9"
           >
             <div>
@@ -185,6 +225,8 @@ export default function LoginPage() {
 
             <button
               type="button"
+
+              onSubmit={handleGoogleSignIn}
               className="inline-flex h-12 w-full items-center justify-center gap-2.5 border border-line-strong bg-transparent text-sm text-ink transition-colors duration-300 hover:border-blush hover:bg-blush-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush"
             >
               <GoogleIcon />

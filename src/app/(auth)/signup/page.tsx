@@ -81,7 +81,14 @@ export default function LoginPage() {
       const resData = await authClient.signIn.social({
     provider: "google",
     });
-    console.log('Sign In with Google',resData)
+     if(resData){
+      toast.add
+      ({
+    title: "Login successfully!",
+    description:
+      "Your has been login with google successfully.",
+    });
+    }
   }
 
       const [showPassword, setShowPassword] = useState(false);
@@ -112,7 +119,7 @@ export default function LoginPage() {
           <div className="mx-auto mt-8 flex max-w-sm flex-col items-center text-center sm:mt-10">
             <Crown className="h-4 w-6 text-blush" />
              <header className="mx-auto max-w-xl text-center">
-            <h1 className="mt-4 font-serif text-5xl leading-tight tracking-tight text-blush-strong sm:text-3xl md:text-4xl">
+            <h1 className="mt-4 font-serif text-7xl leading-tight tracking-tight text-blush-strong sm:text-3xl md:text-4xl">
               Start Your Wedding Journey
             </h1>
 
@@ -123,12 +130,13 @@ export default function LoginPage() {
           </div>
 
           <form
+            onSubmit={handleEmailSignUp}
             method="post"
             className="mx-auto mt-8 max-w-sm space-y-6 sm:mt-9"
           >
             <div>
               <label
-                htmlFor="email"
+                htmlFor="text"
                 className="text-[0.68rem] font-medium tracking-[0.2em] text-faint uppercase"
               >
                 Full Name
@@ -141,10 +149,10 @@ export default function LoginPage() {
                   aria-hidden="true"
                 />
                 <input
-                  id="text"
-                  name="text"
+                  id="name"
+                  name="name"
                   type="text"
-                  autoComplete="text"
+                  autoComplete="name"
                   required
                   placeholder="Enter your name"
                   className="h-11 w-full border-b border-line bg-transparent pl-7 text-sm text-ink transition-colors outline-none placeholder:text-placeholder focus:border-blush"
@@ -153,7 +161,7 @@ export default function LoginPage() {
             </div>
             <div>
               <label
-                htmlFor="Image URL"
+                htmlFor="Image"
                 className="text-[0.68rem] font-medium tracking-[0.2em] text-faint uppercase"
               >
                 Profile Image URL
@@ -167,9 +175,9 @@ export default function LoginPage() {
                 />
                 <input
                   id="Image"
-                  name="Image"
-                  type="Image URL"
-                  autoComplete="Image URL"
+                  name="image"
+                  type="url"
+                  autoComplete="url"
                   required
                   placeholder="Enter your image url"
                   className="h-11 w-full border-b border-line bg-transparent pl-7 text-sm text-ink transition-colors outline-none placeholder:text-placeholder focus:border-blush"
@@ -238,7 +246,6 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              onSubmit={handleEmailSignUp}
               className="inline-flex h-12 w-full items-center justify-center gap-2 bg-blush px-6 text-sm font-medium tracking-wide text-on-blush transition-colors duration-300 hover:bg-blush-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blush"
             >
               Sign up

@@ -3,19 +3,43 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, Search, X, UserRound } from "lucide-react";
+import { Menu, Search, X, UserRound, LogOut, Settings } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import { authClient } from "@/lib/auth-client";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/components/ui/avatar"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "Dashboard", href: "/dashboard" },
-  { name: "Add-Browse-service", href: "/about" },
+  { name: "Add-Browse", href: "/add-browse" },
   { name: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
+
+  const {data:session} = authClient.useSession();
+  const user =session?.user;
+  
+   const handleLogOut= ()=>{
+      authClient.signOut();
+   }
+
+
 
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -26,6 +50,8 @@ export default function Navbar() {
       )}`;
     }
   };
+
+
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#f1e7e5] bg-white/95 backdrop-blur-md transition-colors duration-300 dark:border-[#30283b] dark:bg-[#161010]">
@@ -76,9 +102,42 @@ export default function Navbar() {
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
 
           <ThemeToggle />
-
-          {/* Login */}
-          <Link
+            {
+          user? <DropdownMenu>
+      <DropdownMenuTrigger render={ 
+        <Avatar>
+              <AvatarImage
+              referrerPolicy="no-referrer"
+                src={user?.image as string}
+                alt="user image"
+                className="grayscale p-4 "
+              />
+              <AvatarFallback>{user?.name.charAt(0)}</AvatarFallback>
+        </Avatar>
+      }/>
+      <DropdownMenuContent>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>
+             <h1 className="flex mt-3 font-bold">My Account</h1>
+              <p className="flex">{user?.email}</p> 
+            </DropdownMenuLabel>
+          <DropdownMenuItem>
+            <Link href="/profile">
+            <UserRound size={16} className=" mr-1 inline"/>  Profile
+             </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <Settings size={18} className=" mr-1 inline"/>Settings
+             
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={handleLogOut}>
+          <LogOut size={18} className=" mr-1 inline"/> Log out
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu> : <>
+        <Link
             href="/login"
             className="group inline-flex items-center gap-1.5 rounded-full px-2 py-2 text-xs font-medium text-[#b98787] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#f8eeee] hover:text-[#986767] sm:gap-2 sm:px-4 sm:text-sm dark:text-[#e6b8b8] dark:hover:bg-[#30243c] dark:hover:text-[#f5d5d5]"
           >
@@ -97,7 +156,9 @@ export default function Navbar() {
           >
             Sign up
           </Link>
+        </>
 
+      } 
         </div>
       </nav>
 
